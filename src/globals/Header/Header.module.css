@@ -18,6 +18,10 @@
 	@media (min-width: 2560px) {
 		padding: 0 30rem;
 	}
+
+	@media print {
+		display: none;
+	}
 }
 
 .headerContent {

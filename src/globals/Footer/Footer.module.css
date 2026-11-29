@@ -3,6 +3,10 @@
 	margin-top: auto;
 	border-top: 1px solid hsla(var(--border));
 	color: white;
+
+	@media print {
+		display: none;
+	}
 }
 
 .footer a[href^="mailto:"] {

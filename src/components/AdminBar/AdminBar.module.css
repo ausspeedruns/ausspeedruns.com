@@ -3,6 +3,10 @@
 	padding-bottom: 0.5rem;
 	background-color: #000;
 	color: #fff;
+
+	@media print {
+		display: none;
+	}
 }
 
 .container {

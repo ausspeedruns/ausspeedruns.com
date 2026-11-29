@@ -1,0 +1,86 @@
+.field {
+	position: relative;
+}
+
+.field :global(.field-type__wrap) {
+	position: relative;
+}
+
+.inputWrap {
+	position: relative;
+	width: 100%;
+}
+
+.inputWrap input {
+	width: 100%;
+	padding-right: calc(var(--base) * 2);
+}
+
+.chevron {
+	position: absolute;
+	top: 50%;
+	right: calc(var(--base) * 0.5);
+	transform: translateY(-50%);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2px;
+	border: 0;
+	background: transparent;
+	color: var(--theme-elevation-500);
+	cursor: pointer;
+
+	&:hover {
+		color: var(--theme-elevation-800);
+	}
+
+	&:disabled {
+		cursor: default;
+		opacity: 0.5;
+	}
+}
+
+.chevron[data-open="true"] svg {
+	transform: rotate(180deg);
+}
+
+.chevron svg {
+	transition: transform 120ms ease;
+}
+
+.menu {
+	position: absolute;
+	top: calc(100% + 2px);
+	left: 0;
+	right: 0;
+	z-index: 4;
+	max-height: 260px;
+	overflow-y: auto;
+	margin: 0;
+	padding: calc(var(--base) * 0.25) 0;
+	list-style: none;
+	background: var(--theme-input-bg);
+	border: 1px solid var(--theme-elevation-150);
+	border-radius: var(--style-radius-s);
+	box-shadow: 0 2px 12px rgb(0 0 0 / 12%);
+}
+
+.option {
+	font-family: var(--font-body);
+	font-size: var(--font-body-size, 13px);
+	line-height: 1.4;
+	padding: calc(var(--base) * 0.375) calc(var(--base) * 0.75);
+	color: var(--theme-elevation-800);
+	cursor: pointer;
+
+	&:hover,
+	&[data-active="true"] {
+		background-color: var(--theme-elevation-100);
+		color: var(--theme-elevation-1000);
+	}
+
+	&[aria-selected="true"] {
+		background-color: var(--theme-elevation-200);
+		font-weight: 500;
+	}
+}

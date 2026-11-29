@@ -572,7 +572,7 @@ export interface Run {
   /**
    * Medleys are a single schedule slot containing several game runs. Segments are speeches, news, ceremonies etc. Setup buffers and sleep are shown as blocks on the schedule.
    */
-  type?: ('run' | 'medley' | 'segment' | 'setupBuffer' | 'sleep' | 'other') | null;
+  type?: ('run' | 'medley' | 'segment' | 'setupBuffer' | 'speech' | 'news' | 'other') | null;
   segmentType?: (number | null) | SegmentType;
   game?: (number | null) | Game;
   /**
@@ -619,6 +619,7 @@ export interface Run {
   isRace?: boolean | null;
   isCoop?: boolean | null;
   specialRequirements?: string | null;
+  layout?: string | null;
   youtube?: string | null;
   twitch?: string | null;
   /**
@@ -3516,6 +3517,7 @@ export interface RunsSelect<T extends boolean = true> {
   isRace?: T;
   isCoop?: T;
   specialRequirements?: T;
+  layout?: T;
   youtube?: T;
   twitch?: T;
   submissions?: T;

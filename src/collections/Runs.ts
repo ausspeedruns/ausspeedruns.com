@@ -13,28 +13,29 @@ import type { Run } from "#/payload-types";
 import { scheduleVisible, techScheduleField } from "#access/scheduleVisible.ts";
 import { relationId } from "#access/helpers.ts";
 import { manageContent } from "#access/manageContent.ts";
+import { autocompleteTextField } from "#fields/autocompleteText.ts";
 import { validateEstimate, validateUrl } from "#fields/validators.ts";
 import { SKIP_MEDLEY_SYNC, syncMedley } from "#utilities/runs/medley.ts";
-import { RUN_TYPES, runTypeLabel } from "#utilities/schedule/constants.ts";
+import { RUN_LAYOUTS, RUN_TYPES, runTypeLabel } from "#utilities/schedule/constants.ts";
 
-const requiredForRuns = (value: unknown, { siblingData }: { siblingData: Partial<Run> }): true | string => {
+function requiredForRuns(value: unknown, { siblingData }: { siblingData: Partial<Run> }): true | string {
 	const type = siblingData?.type ?? "run";
 	if (type === "run" && (value === null || value === undefined || value === "")) return "This field is required.";
 	return true;
-};
+}
 
-const requiredForRunsAndMedleys = (value: unknown, { siblingData }: { siblingData: Partial<Run> }): true | string => {
+function requiredForRunsAndMedleys(value: unknown, { siblingData }: { siblingData: Partial<Run> }): true | string {
 	const type = siblingData?.type ?? "run";
 	if ((type === "run" || type === "medley") && (value === null || value === undefined || value === "")) {
 		return "This field is required.";
 	}
 	return true;
-};
+}
 
-const requiredForSegments = (value: unknown, { siblingData }: { siblingData: Partial<Run> }): true | string => {
+function requiredForSegments(value: unknown, { siblingData }: { siblingData: Partial<Run> }): true | string {
 	if (siblingData?.type === "segment" && (value === null || value === undefined)) return "Choose a segment type.";
 	return true;
-};
+}
 
 export async function buildRunTitle(
 	req: PayloadRequest,
@@ -98,8 +99,10 @@ const validateParent: CollectionBeforeChangeHook<Run> = async ({ data, req, orig
 			overrideAccess: true,
 			req,
 		});
-		if (children.totalDocs > 0)
+
+		if (children.totalDocs > 0) {
 			throw new APIError("Remove this medley's games before changing its type.", 400, null, true);
+		}
 	}
 
 	if (parentId === null) return data;
@@ -120,13 +123,24 @@ const syncMedleys: CollectionAfterChangeHook<Run> = async ({ doc, previousDoc, r
 	if (context?.[SKIP_MEDLEY_SYNC]) return doc;
 
 	const parents = new Set<number>();
-	if (doc.type === "medley") parents.add(doc.id);
-	const parentId = relationId(doc.parent);
-	if (parentId !== null) parents.add(parentId);
-	const previousParentId = relationId(previousDoc?.parent);
-	if (previousParentId !== null) parents.add(previousParentId);
+	if (doc.type === "medley") {
+		parents.add(doc.id);
+	}
 
-	for (const id of parents) await syncMedley(req, id);
+	const parentId = relationId(doc.parent);
+	if (parentId !== null) {
+		parents.add(parentId);
+	}
+
+	const previousParentId = relationId(previousDoc?.parent);
+	if (previousParentId !== null) {
+		parents.add(previousParentId);
+	}
+
+	for (const id of parents) {
+		await syncMedley(req, id);
+	}
+
 	return doc;
 };
 
@@ -144,7 +158,11 @@ const deleteMedleyChildren: CollectionBeforeDeleteHook = async ({ id, req, conte
 const resyncParentAfterDelete: CollectionAfterDeleteHook<Run> = async ({ doc, req, context }) => {
 	if (context?.[SKIP_MEDLEY_SYNC]) return doc;
 	const parentId = relationId(doc.parent);
-	if (parentId !== null) await syncMedley(req, parentId);
+
+	if (parentId !== null) {
+		await syncMedley(req, parentId);
+	}
+
 	return doc;
 };
 
@@ -349,6 +367,10 @@ export const Runs: CollectionConfig<"runs"> = {
 			type: "textarea",
 			access: { read: techScheduleField },
 		},
+		autocompleteTextField({
+			name: "layout",
+			suggestions: RUN_LAYOUTS,
+		}),
 		{
 			type: "row",
 			fields: [

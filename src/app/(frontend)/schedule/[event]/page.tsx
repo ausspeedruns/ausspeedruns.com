@@ -214,14 +214,14 @@ export default async function EventSchedule({ params }: URLProps) {
 			<Schedule
 				eventId={event.id}
 				time={{
-					start: event.timeSettings?.startTime || "",
-					end: event.timeSettings?.endTime || "",
-					timezone: event.timeSettings?.timezone || "",
+					start: event.timeSettings?.startTime ?? "",
+					end: event.timeSettings?.endTime ?? "",
+					timezone: event.timeSettings?.timezone ?? "",
 				}}
 				logo={event.media?.logo}
 				logoDarkMode={event.media?.logoDarkMode}
-				horaro={event.scheduleMetadata?.horaro || ""}
-				oengus={event.scheduleMetadata?.oengus || ""}
+				horaro={event.scheduleMetadata?.horaro ?? ""}
+				oengus={event.scheduleMetadata?.oengus ?? ""}
 				scheduleBlocks={toScheduleBlocks(
 					event.scheduleMetadata?.scheduleBlocks as EventBlockData[] | undefined,
 				)}

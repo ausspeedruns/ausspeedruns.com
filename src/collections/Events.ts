@@ -147,10 +147,6 @@ export const Events: CollectionConfig<"events"> = {
 							],
 						},
 						{
-							name: "eventPage",
-							type: "richText",
-						},
-						{
 							name: "submissionInstructions",
 							type: "richText",
 						},
@@ -255,10 +251,6 @@ export const Events: CollectionConfig<"events"> = {
 									min: 0,
 									admin: { description: "Total raised for charity (AUD)." },
 								},
-								{
-									name: "postEventPage",
-									type: "richText",
-								},
 							],
 						},
 					],
@@ -319,13 +311,6 @@ export const Events: CollectionConfig<"events"> = {
 					Field: "./components/admin/GeneratePostEventPageButton/GeneratePostEventPageButton",
 				},
 			},
-		},
-		// TODO: Remove this field after migration is complete
-		{
-			name: "legacyKeystoneId",
-			type: "text",
-			unique: true,
-			admin: { readOnly: true, position: "sidebar" },
 		},
 	],
 };

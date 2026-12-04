@@ -1295,21 +1295,6 @@ export interface Event {
     startTime?: string | null;
     endTime?: string | null;
   };
-  eventPage?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
   submissionInstructions?: {
     root: {
       type: string;
@@ -1364,21 +1349,6 @@ export interface Event {
      * Total raised for charity (AUD).
      */
     raised?: number | null;
-    postEventPage?: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    } | null;
   };
   submissions?: {
     docs?: (number | Submission)[];
@@ -1404,7 +1374,6 @@ export interface Event {
    * System-managed page generated from this event.
    */
   generatedPostEventPage?: (number | null) | Page;
-  legacyKeystoneId?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -3366,7 +3335,6 @@ export interface EventsSelect<T extends boolean = true> {
         startTime?: T;
         endTime?: T;
       };
-  eventPage?: T;
   submissionInstructions?: T;
   scheduleMetadata?:
     | T
@@ -3398,14 +3366,12 @@ export interface EventsSelect<T extends boolean = true> {
     | T
     | {
         raised?: T;
-        postEventPage?: T;
       };
   submissions?: T;
   runs?: T;
   incentives?: T;
   volunteers?: T;
   generatedPostEventPage?: T;
-  legacyKeystoneId?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

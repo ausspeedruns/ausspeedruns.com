@@ -53,6 +53,7 @@ export interface TechItem {
 	runners: TechRunner[];
 	otherRunners: string[];
 	specialRequirements: string | null;
+	layout: string | null;
 	incentives: TechIncentive[];
 	/** Position within the parent medley (medley games only) */
 	order: number | null;
@@ -131,6 +132,7 @@ function toItem(run: Run, children: Run[], incentivesByRun: Map<number, Incentiv
 			.map((name) => name.trim())
 			.filter(Boolean),
 		specialRequirements: run.specialRequirements ?? null,
+		layout: run.layout ?? null,
 		incentives: (incentivesByRun.get(run.id) ?? []).map((incentive) => ({
 			id: incentive.id,
 			title: incentive.title,

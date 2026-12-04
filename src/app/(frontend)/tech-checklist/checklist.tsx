@@ -1,110 +1,94 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Alert, Button, Select } from "@mantine/core";
-import { type ScheduleItem, scheduleSchema } from "./schedule-type";
+import { useTransition } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { Alert, Button, Group, Select, Text } from "@mantine/core";
+import type { TechItem } from "#utilities/schedule/techSchedule.ts";
 import { ChecklistPage } from "./checklist-page";
+import pageStyles from "./checklists-page.module.css";
 import styles from "./checklist.module.css";
 
 interface ChecklistProps {
-	events: {
-		id: number;
-		shortName: string;
-		startDate: string;
-		logo?: string | null;
-	}[];
+	events: string[];
+	selectedEvent: string | null;
+	eventName: string | null;
+	eventLogo: string | null;
+	timezone: string;
+	generatedAt: string | null;
+	items: TechItem[];
+}
+
+/** One sheet per game (medleys are split into their games). Setup buffers don't get a sheet. */
+function toSheets(items: TechItem[]): { item: TechItem; medley?: string }[] {
+	return items
+		.filter((item) => item.type !== "setupBuffer")
+		.flatMap((item) =>
+			item.type === "medley" && item.children.length > 0
+				? item.children.map((child) => ({ item: child, medley: item.title }))
+				: [{ item }],
+		);
 }
 
 export function Checklist(props: ChecklistProps) {
-	const [selectedEvent, setSelectedEvent] = useState(String(props.events[0]?.id ?? ""));
-	const [schedule, setSchedule] = useState<ScheduleItem[]>([]);
-	const [fetchError, setFetchError] = useState<string>();
+	const router = useRouter();
+	const pathname = usePathname();
+	const [isLoading, startTransition] = useTransition();
+	const sheets = toSheets(props.items);
 
-	useEffect(() => {
-		setSelectedEvent(String(props.events[0]?.id ?? ""));
-	}, [props.events]);
-
-	useEffect(() => {
-		if (!selectedEvent) {
-			setSchedule([]);
-			setFetchError(undefined);
-			return;
-		}
-
-		const controller = new AbortController();
-		(async () => {
-			try {
-				const query = new URLSearchParams({
-					"where[event][equals]": selectedEvent,
-					depth: "1",
-					pagination: "false",
-					sort: "scheduledTime",
-				});
-				for (const field of [
-					"id",
-					"type",
-					"category",
-					"platform",
-					"isRace",
-					"isCoop",
-					"estimate",
-					"scheduledTime",
-					"otherRunners",
-					"techPlatform",
-					"specialRequirements",
-					"layout",
-				]) {
-					query.set(`select[${field}]`, "true");
-				}
-				query.set("select[game][name]", "true");
-				for (const field of ["id", "username", "pronouns"] as const) {
-					query.set(`select[runners][${field}]`, "true");
-				}
-				query.set("select[runners][socials][twitch]", "true");
-
-				const response = await fetch(`/api/runs?${query}`, { signal: controller.signal });
-				if (!response.ok) throw new Error(`Could not load schedule (HTTP ${response.status}).`);
-
-				const result = await response.json();
-				const parsed = scheduleSchema.safeParse(result.docs);
-				if (!parsed.success) throw new Error("Schedule response did not include a valid docs array.");
-
-				setSchedule(parsed.data);
-				setFetchError(undefined);
-			} catch (error) {
-				if (error instanceof Error && error.name === "AbortError") return;
-				setSchedule([]);
-				setFetchError(error instanceof Error ? error.message : "Could not load schedule.");
-			}
-		})();
-
-		return () => controller.abort();
-	}, [selectedEvent]);
+	function selectEvent(shortName: string | null) {
+		if (!shortName) return;
+		startTransition(() => router.push(`${pathname}?event=${encodeURIComponent(shortName)}`));
+	}
 
 	return (
 		<>
-			<Select
-				className={styles.noPrint}
-				data={props.events.map((event) => ({
-					value: String(event.id),
-					label: event.shortName,
-				}))}
-				value={selectedEvent}
-				onChange={(value) => setSelectedEvent(value ?? "")}
-			/>
-			{fetchError && <Alert color="red">{fetchError}</Alert>}
-			<Button className={styles.noPrint} onClick={() => window.print()}>
-				Print
-			</Button>
-			<div>
-				{schedule.map((item) => (
-					<ChecklistPage
-						key={item.id}
-						item={item}
-						eventLogo={props.events.find((event) => String(event.id) === selectedEvent)?.logo}
-					/>
-				))}
-			</div>
+			<Group className={styles.noPrint} align="end">
+				<Select
+					label="Event"
+					data={props.events}
+					value={props.selectedEvent}
+					onChange={selectEvent}
+					allowDeselect={false}
+					searchable
+					disabled={isLoading}
+				/>
+				<Button onClick={() => window.print()} disabled={isLoading || sheets.length === 0}>
+					Print {sheets.length > 0 && `${sheets.length} sheets`}
+				</Button>
+			</Group>
+			{sheets.length > 0 && (
+				<Text className={styles.noPrint} size="sm" c="dimmed">
+					Print on A4 portrait at 100% scale (Chrome: turn on &ldquo;Background graphics&rdquo; if the
+					shading is missing).
+				</Text>
+			)}
+			{props.events.length === 0 && (
+				<Alert className={styles.noPrint} color="gray">
+					There are no events yet.
+				</Alert>
+			)}
+			{props.selectedEvent && sheets.length === 0 && (
+				<Alert className={styles.noPrint} color="gray">
+					{props.selectedEvent} has nothing scheduled.
+				</Alert>
+			)}
+			{sheets.length > 0 && (
+				<ul className={pageStyles.checklistRoot}>
+					{sheets.map(({ item, medley }, index) => (
+						<ChecklistPage
+							key={item.id}
+							item={item}
+							medley={medley}
+							number={index + 1}
+							total={sheets.length}
+							timezone={props.timezone}
+							eventName={props.eventName}
+							eventLogo={props.eventLogo}
+							generatedAt={props.generatedAt}
+						/>
+					))}
+				</ul>
+			)}
 		</>
 	);
 }

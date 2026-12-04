@@ -1,277 +1,365 @@
+/* Each sheet is laid out at true A4 size so the screen preview matches the printout. */
 .checklistRoot {
-	display: grid;
-	gap: 20px;
-
-	list-style-position: outside;
-	list-style: none;
-	margin: 0;
-
-	padding: 40px;
-	box-shadow: var(--ifm-global-shadow-lw);
-
-	max-width: 1024px;
-	margin: 0 auto;
-
-	font-size: 16px;
-
-	h1 {
-		font-size: 28px;
-	}
-
-	h2 {
-		font-size: 24px;
-	}
-
-	* {
-		box-sizing: border-box;
-	}
-}
-
-.printOnlyRunContainer,
-.runContainer {
 	display: flex;
 	flex-direction: column;
+	align-items: center;
+	gap: 24px;
 	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sheet {
+	display: flex;
+	flex-direction: column;
+	gap: 3.5mm;
 	box-sizing: border-box;
-	/* border: 3px solid black; */
-	width: 100%;
+	width: 210mm;
+	height: 297mm;
+	/* Wider left margin leaves room for binder holes */
+	padding: 12mm 12mm 9mm 22mm;
 	overflow: hidden;
 
-	h1 {
-		padding: 10px 20px;
-		margin: 0;
-		display: flex;
-		gap: 10px;
-		align-items: center;
-		justify-content: center;
+	background: #fff;
+	color: #000;
+	color-scheme: light;
+	box-shadow: 0 2px 12px rgb(0 0 0 / 40%);
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 10.5pt;
+	line-height: 1.25;
+	print-color-adjust: exact;
+	-webkit-print-color-adjust: exact;
 
-		border-bottom: 2px solid black;
-		height: 50px;
-
-		img {
-			height: 32px;
-		}
-
-		& > span {
-			text-align: center;
-			width: 0;
-			display: block;
-			flex-grow: 1;
-			white-space: nowrap;
-			overflow: hidden;
-			text-overflow: ellipsis;
-		}
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
 	}
 
-	h2 {
-		border-top: 1px solid black;
+	:where(h1, h2, p, ul, ol, dl, dd) {
 		margin: 0;
 		padding: 0;
-		line-height: 200%;
-		text-align: center;
+	}
+
+	:where(ul, ol) {
+		list-style: none;
 	}
 }
 
-.runInfo {
-	display: flex;
-	list-style: none;
-	margin: 0;
-	padding: 0;
+.label {
+	font-size: 7.5pt;
+	font-weight: bold;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #444;
+}
 
-	border-top: 1px solid black;
+.box {
+	display: inline-block;
+	flex: none;
+	width: 5mm;
+	height: 5mm;
+	border: 1.5px solid #000;
+	border-radius: 1px;
+	background: #fff;
+}
+
+/* Header */
+.header {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 4mm;
+	padding-bottom: 3mm;
+	border-bottom: 2.5px solid #000;
+}
+
+.runNumber {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 18mm;
+	height: 18mm;
+	padding: 0 2mm;
+	border: 2.5px solid #000;
+	border-radius: 2mm;
+
+	.number {
+		font-size: 22pt;
+		font-weight: bold;
+		line-height: 1;
+	}
+
+	.of {
+		font-size: 7.5pt;
+	}
+}
+
+.titleBlock {
+	min-width: 0;
+}
+
+.kicker {
+	font-size: 9pt;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.title {
+	font-size: 22pt;
+	line-height: 1.1;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+}
+
+.titleLong {
+	font-size: 16pt;
+}
+
+.category {
+	margin-top: 1mm;
+	font-size: 12pt;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+}
+
+.when {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	text-align: right;
+
+	.day {
+		font-size: 10pt;
+	}
+
+	.time {
+		font-size: 16pt;
+		font-weight: bold;
+		white-space: nowrap;
+	}
+}
+
+/* Run facts */
+.facts {
+	display: grid;
+	grid-auto-columns: 1fr;
+	grid-auto-flow: column;
+	border: 1.5px solid #000;
+}
+
+.fact {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5mm;
+	min-width: 0;
+	padding: 1.5mm 2.5mm;
+	border-left: 1px solid #000;
+
+	&:first-child {
+		border-left: none;
+	}
+
+	dd {
+		font-size: 12pt;
+		font-weight: bold;
+		overflow-wrap: anywhere;
+	}
+}
+
+.secondary {
+	font-size: 8pt;
+	font-weight: normal;
+}
+
+/* Runners / presenters */
+.people {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5mm;
+}
+
+.peopleList {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2mm 7mm;
 
 	li {
 		display: flex;
-		flex-direction: column;
 		align-items: center;
-		flex-grow: 1;
-		padding: 5px;
-		border-right: 1px solid;
-		line-height: 20px;
-
-		span:first-child {
-			font-style: italic;
-		}
-
-		span:last-child {
-			font-weight: bold;
-		}
-
-		&:last-of-type {
-			border-right: none;
-		}
+		gap: 2mm;
+		font-size: 13pt;
 	}
 }
 
-.people {
-	/* display: grid;
-	grid-template-columns: 2fr 1.3fr; */
-
-	border-top: 1px solid black;
-	border-bottom: 2px solid black;
-
-	/* height: 40px; */
-
-	h2 {
-		height: 40px;
-		line-height: 140%;
-	}
-}
-
-.staff {
-	border-top: 1px solid black;
-
-	h2 {
-		border: none;
-		text-align: left;
-		padding-left: 8px;
-	}
-}
-
-.runRunners {
-	display: flex;
-	align-items: center;
-	flex-wrap: wrap;
-	list-style-position: outside;
-	list-style: none;
-	margin: 0;
-	padding: 0;
-	width: 100%;
-
-	h2 {
-		margin-left: 8px;
-		margin-right: 28px;
-		border: none;
-	}
-
-	li {
-		justify-content: center;
-		font-weight: 600;
-		border: none !important;
-		margin-right: 0;
-		text-wrap: nowrap;
-		white-space: nowrap;;
-
-		&:last-of-type {
-			border-right: none;
-		}
-	}
-
-	.pronouns {
-		font-style: italic;
-		font-weight: normal;
-		font-size: 80%;
-	}
-}
-
-.runChecklistHeading {
-	display: flex;
-	justify-content: center;
-	border-top: 3px solid black;
-	background-color: #c7c7c7;
+.personName {
 	font-weight: bold;
 }
 
-.runChecklist {
-	list-style-position: outside;
-	list-style: none;
-	margin: 0;
-	padding: 0;
+.pronouns {
+	font-size: 10pt;
+	font-style: italic;
+
+	&::before {
+		content: "(";
+	}
+
+	&::after {
+		content: ")";
+	}
+}
+
+/* Special requirements are printed in a heavy box so they can't be missed */
+.requirements {
+	padding: 2mm 3mm;
+	border: 2.5px solid #000;
+	border-left-width: 6px;
+
+	h2 {
+		color: #000;
+	}
+
+	p {
+		margin-top: 0.5mm;
+		white-space: pre-line;
+		overflow-wrap: anywhere;
+	}
+}
+
+.requirementsLong p {
+	font-size: 8.5pt;
+}
+
+/* Write-in fields */
+.staff {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 2.5mm 5mm;
+
+	/* Actual start/end go on their own row */
+	& > :nth-child(5) {
+		grid-column: 1 / span 2;
+	}
+
+	& > :nth-child(6) {
+		grid-column: 3 / span 2;
+	}
+}
+
+.writeIn {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5mm;
+}
+
+.writeInLine {
+	display: block;
+	height: 7.5mm;
+	border-bottom: 1px solid #000;
+}
+
+/* Checklists */
+.checklists {
+	display: flex;
+	flex-direction: column;
+	gap: 2.5mm;
+}
+
+.sectionHeading {
+	padding: 0.8mm 2.5mm;
+	border: 1.5px solid #000;
+	background: #e4e4e4;
+	font-size: 9pt;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.checkList {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
+	border: 1.5px solid #000;
+	border-top: none;
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: 2.5mm;
+		min-height: 9mm;
+		padding: 1mm 2.5mm;
+		border-top: 1px solid #999;
+		font-size: 10.5pt;
+		text-wrap: balance;
+
+		&:nth-child(odd) {
+			border-right: 1px solid #999;
+		}
+
+		&:nth-child(-n + 2) {
+			border-top: none;
+		}
+	}
 }
 
-.runRunners li,
-.runChecklist li {
+/* Notes and issues fill the rest of the page with ruled lines */
+.notes {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 5mm;
+	flex: 1;
+	min-height: 25mm;
+}
+
+.notesBox {
+	padding: 1.5mm 2.5mm;
+	border: 1.5px solid #000;
+	background-image: linear-gradient(to bottom, transparent calc(100% - 1px), #aaa calc(100% - 1px));
+	background-size: 100% 7.5mm;
+	background-origin: content-box;
+	background-clip: content-box;
+	padding-top: 1.5mm;
+}
+
+.footer {
 	display: flex;
-	gap: 10px;
 	align-items: center;
-	text-wrap: balance;
-	line-height: 22px;
-
-	padding: 9px;
-	border-top: 1px solid black;
-	border-bottom: 1px solid black;
-	margin-bottom: -1px;
-
-	&:nth-child(odd) {
-		border-right: 1px solid black;
-	}
-
-	input[type="checkbox"] {
-		border: 1px solid black;
-		width: 24px;
-		height: 24px;
-		min-width: 24px;
-		min-height: 24px;
-		margin: 0;
-		padding: 0;
-	}
+	justify-content: space-between;
+	height: 6mm;
+	font-size: 8pt;
+	color: #444;
 }
 
-.runNotes {
-	position: relative;
-	border-top: 1px solid black;
-	flex-grow: 1;
-	padding: 10px;
-
-	h3 {
-		margin: 0;
-		padding: 0;
-	}
-}
-
-.drawingSection {
-	position: absolute;
-	bottom: 0;
-	right: 0;
-	width: 25%;
-	height: 75%;
-	border: 1px solid black;
-	padding-left: 6px;
-}
-
-.printOnlyRunContainer,
-.printOnly {
-	display: none;
+.logo {
+	height: 6mm;
+	width: auto;
+	filter: grayscale(1);
 }
 
 @media print {
 	@page {
-		size: a4 portrait;
-		margin: 1cm;
+		size: A4 portrait;
+		margin: 0;
 	}
 
 	.checklistRoot {
-		top: 0;
-		left: 0;
-		position: absolute;
+		display: block;
+	}
 
-		padding: 0;
+	.sheet {
 		box-shadow: none;
+		break-after: page;
+		break-inside: avoid;
 
-		max-width: initial;
-	}
-
-	.printOnlyRunContainer,
-	.runContainer {
-		height: calc(100vh - 0.5cm);
-		max-height: calc(100vh - 0.5cm);
-		/* height: 99vh;
-		max-height: 99vh;
-		margin-top: -16px; */
-	}
-
-	/* .runContainer:first-child {
-		margin-top: 0;
-	} */
-
-	.printOnlyRunContainer,
-	.printOnly {
-		display: initial;
-	}
-
-	.doNotPrint {
-		display: none;
+		&:last-child {
+			break-after: auto;
+		}
 	}
 }

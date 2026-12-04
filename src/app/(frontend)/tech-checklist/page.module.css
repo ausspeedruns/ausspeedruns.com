@@ -8,6 +8,11 @@
 }
 
 @media print {
+	.page {
+		display: block;
+		padding: 0;
+	}
+
 	.noPrint {
 		display: none;
 	}

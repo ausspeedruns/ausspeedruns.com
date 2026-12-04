@@ -476,7 +476,6 @@ async function migrateEvents(payload: BasePayload, source: KeystoneDump) {
 						oengus,
 						// Blocks reference runs, so they're added by migrateScheduleBlocks once runs exist
 					},
-					legacyKeystoneId: id, // Store the old Keystone ID for reference (to be removed later)
 					media: {
 						hero: imageMediaIds.hero,
 						logo: imageMediaIds.logoLight,

@@ -31,8 +31,8 @@ function run(id: number, startHours: number, estimateHours: number | null, type:
 	};
 }
 
-// 0-1h run, 1-1.5h sleep, gap until 2h, 2-3h run
-const schedule = [run(1, 0, 1), run(2, 1, 0.5, "sleep"), run(3, 2, 1)];
+// 0-1h run, 1-1.5h break, gap until 2h, 2-3h run
+const schedule = [run(1, 0, 1), run(2, 1, 0.5, "other"), run(3, 2, 1)];
 
 describe("getLiveState", () => {
 	it("is empty without runs", () => {
@@ -61,7 +61,7 @@ describe("getLiveState", () => {
 	it("treats non-run entries as the current entry", () => {
 		const state = getLiveState(schedule, at(1.25));
 		expect(state.status).toBe("live");
-		expect(schedule[state.currentIndex!].type).toBe("sleep");
+		expect(schedule[state.currentIndex!].type).toBe("other");
 		expect(state.nextIndex).toBe(2);
 	});
 
@@ -141,7 +141,7 @@ describe("serialisers", () => {
 		expect(
 			toLiveRun({
 				id: 2,
-				type: "sleep",
+				type: "other",
 				category: "Overnight break",
 				estimate: "8:00:00",
 				scheduledTime: iso(0),

@@ -34,6 +34,7 @@ import { FolderField as FolderField_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@pa
 import { ColourField as ColourField_e46f3853aafa8216830b7c09cbd1aa15 } from '../../../components/admin/ColourField/ColourField'
 import { ScheduleBlockRowLabel as ScheduleBlockRowLabel_eb75ab84fbaee63c817f7b0df38b71d2 } from '../../../components/admin/ScheduleBlockRowLabel/ScheduleBlockRowLabel'
 import { default as default_433c32deb61e0dccc882202f7b69f8a0 } from '../../../components/admin/GeneratePostEventPageButton/GeneratePostEventPageButton'
+import { TableFeatureClient as TableFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { VariantRowLabel as VariantRowLabel_c5f267c2e2d21e881941dff86bee3c82 } from '../../../components/admin/VariantRowLabel/VariantRowLabel'
 import { AutocompleteTextField as AutocompleteTextField_08f900136cf0b04147cf4b88a434b75f } from '../../../components/admin/AutocompleteTextField/AutocompleteTextField'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
@@ -87,6 +88,7 @@ export const importMap = {
   "./components/admin/ColourField/ColourField#ColourField": ColourField_e46f3853aafa8216830b7c09cbd1aa15,
   "./components/admin/ScheduleBlockRowLabel/ScheduleBlockRowLabel#ScheduleBlockRowLabel": ScheduleBlockRowLabel_eb75ab84fbaee63c817f7b0df38b71d2,
   "./components/admin/GeneratePostEventPageButton/GeneratePostEventPageButton#default": default_433c32deb61e0dccc882202f7b69f8a0,
+  "@payloadcms/richtext-lexical/client#TableFeatureClient": TableFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "./components/admin/VariantRowLabel/VariantRowLabel#VariantRowLabel": VariantRowLabel_c5f267c2e2d21e881941dff86bee3c82,
   "./components/admin/AutocompleteTextField/AutocompleteTextField#AutocompleteTextField": AutocompleteTextField_08f900136cf0b04147cf4b88a434b75f,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,

@@ -11,6 +11,7 @@ import { getMediaUrl } from "#/utilities/getMediaUrl";
 import RichText from "#/components/RichText/RichText";
 import { AddToCart } from "#components/AddToCart/AddToCart.tsx";
 import { formatCents } from "#utilities/formatCents.ts";
+import { getProductAvailability, getUnavailableMessage } from "#utilities/productAvailability.ts";
 
 import styles from "./page.module.css";
 
@@ -65,9 +66,7 @@ export default async function ProductPage({ params }: Props) {
 	const imageUrl = image?.url ? getMediaUrl(image.url) : null;
 
 	const now = new Date();
-	const isAvailable =
-		(!product.availableFrom || new Date(product.availableFrom) <= now) &&
-		(!product.availableUntil || new Date(product.availableUntil) >= now);
+	const isAvailable = getProductAvailability(product, now) === "available";
 
 	const prices = product.variants.map((variant) => variant.priceInCents);
 	const lowestPrice = Math.min(...prices);
@@ -105,9 +104,15 @@ export default async function ProductPage({ params }: Props) {
 						</div>
 					)}
 					<AddToCart
-						product={{ id: product.id, name: product.name, payment: product.payment }}
+						product={{
+							id: product.id,
+							name: product.name,
+							payment: product.payment,
+							variantPicker: product.variantPicker,
+						}}
 						variants={product.variants}
 						available={isAvailable}
+						unavailableMessage={getUnavailableMessage(product, now)}
 					/>
 				</div>
 			</div>

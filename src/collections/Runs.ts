@@ -204,7 +204,7 @@ export const Runs: CollectionConfig<"runs"> = {
 			index: true,
 			admin: {
 				description:
-					"Medleys are a single schedule slot containing several game runs. Segments are speeches, news, ceremonies etc. Setup buffers and sleep are shown as blocks on the schedule.",
+					"Medleys are a single schedule slot containing several game runs. Segments are speeches, news, ceremonies etc. Setup buffers are shown as blocks on the schedule.",
 			},
 		},
 		{

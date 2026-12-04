@@ -21,7 +21,7 @@ export type MedleyGame = {
 
 export type Run = {
 	id: number;
-	type: "run" | "medley" | "segment" | "setupBuffer" | "sleep" | "other";
+	type: import("#utilities/schedule/constants.ts").RunType;
 	/** Games in a medley, in order */
 	children?: MedleyGame[];
 	segmentType?: { name: string; colour?: string | null; textColour?: string | null } | null;

@@ -33,6 +33,16 @@ export const ProductBlockConfig: Block = {
 			defaultValue: true,
 		},
 		{
+			name: "showUnavailable",
+			type: "checkbox",
+			label: "Show Unavailable Products",
+			defaultValue: true,
+			admin: {
+				description:
+					"Show products outside their availability window with an 'On sale from…' or 'No longer on sale' message instead of hiding them.",
+			},
+		},
+		{
 			name: "ctaLabel",
 			type: "text",
 			label: "Purchase Button Label",

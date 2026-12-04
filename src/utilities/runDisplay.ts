@@ -2,7 +2,7 @@ import type { Where } from "payload";
 
 import type { Game, Run } from "#/payload-types";
 
-/** True for actual game runs, false for medleys, segments, setup buffers, sleep blocks and other entries. */
+/** True for actual game runs, false for medleys, segments, setup buffers and other entries. */
 export function isGameRun(run: Pick<Run, "type">): boolean {
 	return (run.type ?? "run") === "run";
 }

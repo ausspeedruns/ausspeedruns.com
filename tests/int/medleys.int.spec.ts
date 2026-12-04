@@ -135,7 +135,7 @@ describe("medley row operations", () => {
 			"m>m2",
 			"b",
 		]);
-		expect(keys(insertRowAfter(medleyRows(), "m1", row({ key: "s", type: "sleep" })))).toEqual([
+		expect(keys(insertRowAfter(medleyRows(), "m1", row({ key: "s", type: "other" })))).toEqual([
 			"a",
 			"m",
 			"m>m1",

@@ -156,7 +156,7 @@ describe("Schedule importer", () => {
 				{ id: String(submissions.solo.id), estimate: "0:50" },
 				{ game: "Setup Buffer", estimate: "0:15" },
 				{ id: String(submissions.raceA.id) },
-				{ game: "Sleep", category: "Overnight", estimate: "8:00" },
+				{ game: "Break", category: "Overnight", estimate: "8:00" },
 			],
 			10,
 		);
@@ -166,7 +166,7 @@ describe("Schedule importer", () => {
 		expect(report.newGames).toEqual(expect.arrayContaining([`Import Game ${suffix}`, `Race Game ${suffix}`]));
 
 		const draft = await getDraft();
-		expect(draft.draft.rows.map((row) => row.type)).toEqual(["run", "setupBuffer", "run", "sleep"]);
+		expect(draft.draft.rows.map((row) => row.type)).toEqual(["run", "setupBuffer", "run", "other"]);
 		expect(draft.draft.rows[0].estimate).toBe("00:50:00");
 		expect(draft.draft.rows[2]).toMatchObject({ isRace: true, pairingConfirmed: false });
 		expect(draft.draft.incentives).toHaveLength(1);
@@ -200,7 +200,7 @@ describe("Schedule importer", () => {
 			sort: "scheduledTime",
 			depth: 0,
 		});
-		expect(runs.docs.map((run) => run.type)).toEqual(["run", "setupBuffer", "run", "sleep"]);
+		expect(runs.docs.map((run) => run.type)).toEqual(["run", "setupBuffer", "run", "other"]);
 		expect(runs.docs.map((run) => run.scheduledTime)).toEqual([
 			"2026-07-04T00:00:00.000Z",
 			"2026-07-04T01:00:00.000Z", // 50 min + 10 setup

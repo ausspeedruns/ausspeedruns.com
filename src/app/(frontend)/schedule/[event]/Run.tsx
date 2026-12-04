@@ -94,7 +94,7 @@ export function RunElement(props: RunItemProps) {
 		);
 	}
 
-	if (run.type === "sleep" || run.type === "other") {
+	if (run.type === "other") {
 		return (
 			<Text
 				className={styles.setupBuffer}
@@ -106,7 +106,7 @@ export function RunElement(props: RunItemProps) {
 				mt={4}
 				style={minorStyle}
 			>
-				{convertedTimezone} — {run.category || (run.type === "sleep" ? "Overnight break" : run.game)}
+				{convertedTimezone} — {run.category || run.game}
 			</Text>
 		);
 	}

@@ -69,7 +69,7 @@ export function ImportStep() {
 		<Stack>
 			<Text size="sm" c="dimmed">
 				Upload your schedule CSV. Rows are scheduled in file order starting at the event start time; you can fix
-				times, add sleep blocks and reorder in the next step. Importing replaces the current draft
+				times, add setup buffers and reorder in the next step. Importing replaces the current draft
 				{data.draft.status === "applied"
 					? " — the live schedule isn't touched until you re-apply, which will then replace all its runs and reset incentive totals"
 					: ""}

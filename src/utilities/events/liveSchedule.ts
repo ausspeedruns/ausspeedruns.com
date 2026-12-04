@@ -19,7 +19,7 @@ export interface LiveRunner {
 export interface LiveRun {
 	id: number;
 	type: NonNullable<Run["type"]>;
-	/** Game name for runs, or the label (category) for setup/sleep/other entries. */
+	/** Game name for runs, or the label (category) for setup/other entries. */
 	title: string;
 	category: string | null;
 	platform: string | null;
@@ -50,7 +50,7 @@ export type LiveStatus = "empty" | "pre" | "live" | "between" | "post";
 
 export interface LiveState {
 	status: LiveStatus;
-	/** Index of the entry currently on stream (may be a setup/sleep entry). */
+	/** Index of the entry currently on stream (may be a setup entry). */
 	currentIndex: number | null;
 	/** Index of the next game run after now. */
 	nextIndex: number | null;

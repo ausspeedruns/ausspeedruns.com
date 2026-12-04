@@ -147,22 +147,22 @@ describe("csv", () => {
 		expect(row.runner).toBe("-dash");
 	});
 
-	it("detects buffers and sleep blocks", () => {
+	it("detects buffers and other blocks", () => {
 		expect(detectRowType({ game: "Setup Buffer" })).toBe("setupBuffer");
-		expect(detectRowType({ game: "sleep" })).toBe("sleep");
+		expect(detectRowType({ game: "break" })).toBe("other");
 		expect(detectRowType({ type: "other", game: "Charity talk" })).toBe("other");
-		// A real submission called "Sleep" is still a run
-		expect(detectRowType({ game: "Sleep", id: "3" })).toBe("run");
+		// A real submission called "Break" is still a run
+		expect(detectRowType({ game: "Break", id: "3" })).toBe("run");
 
 		const draft = csvRowsToDraft(
 			[
-				{ game: "Sleep", category: "Overnight", estimate: "8:00" },
+				{ game: "Break", category: "Overnight", estimate: "8:00" },
 				{ game: "Setup Buffer", estimate: "0:15" },
 			],
 			{ submissions: [], users: [], games: [], makeKey },
 		);
 		expect(draft.rows.map((entry) => [entry.type, entry.category, entry.estimate])).toEqual([
-			["sleep", "Overnight", "08:00:00"],
+			["other", "Overnight", "08:00:00"],
 			["setupBuffer", "", "00:15:00"],
 		]);
 	});
@@ -365,8 +365,8 @@ describe("horaro", () => {
 				incentives: ["Bonus"],
 			},
 			{
-				type: "sleep",
-				title: "Sleep",
+				type: "other",
+				title: "Break",
 				game: "",
 				category: "Overnight",
 				platform: "",

@@ -38,12 +38,12 @@ export function availabilityColumns(event: Pick<EventSummary, "startTime" | "end
 
 /** Columns the importer understands. Everything else in the CSV is ignored. */
 export const IMPORT_COLUMNS = {
-	type: "Optional. run, medley, segment, setupBuffer, sleep or other (a segment type name/slug such as 'news' also works). Rows with the game 'Setup Buffer' or 'Sleep' are detected automatically.",
+	type: "Optional. run, medley, segment, setupBuffer or other (a segment type name/slug such as 'news' also works). Rows with the game 'Setup Buffer' are detected automatically.",
 	medley: "Optional. For game runs inside a medley: the name of the medley row (its game/category) this game belongs to.",
 	segmentType: "Optional. Segment type name or slug for segment rows, e.g. 'news'.",
 	id: "Submission ID. Links the row to a submission (keep it from the export).",
 	game: "Game name, or the label for non-run rows.",
-	category: "Category, or a label for non-run rows (e.g. 'Overnight break').",
+	category: "Category, or a label for non-run rows (e.g. 'Opening ceremony').",
 	estimate: "HH:MM:SS. For non-run rows this is the length of the block.",
 	setup: "Optional. Setup minutes after this row (defaults to the event setup time for runs, 0 otherwise).",
 	runner: "Runner username (only used if the row has no submission ID).",
@@ -139,9 +139,6 @@ const TYPE_ALIASES: Record<string, RunType> = {
 	"setup buffer": "setupBuffer",
 	buffer: "setupBuffer",
 	setup: "setupBuffer",
-	sleep: "sleep",
-	overnight: "sleep",
-	"sleep block": "sleep",
 	other: "other",
 	break: "other",
 	medley: "medley",

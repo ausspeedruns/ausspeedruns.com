@@ -40,8 +40,6 @@ function rowLabel(row: DraftRow, segmentTypeName: (id: number | null | undefined
 			return row.category || segmentTypeName(row.segmentTypeId) || "Segment";
 		case "setupBuffer":
 			return "Setup buffer";
-		case "sleep":
-			return row.category || "Overnight break";
 		default:
 			return row.category || row.gameName || "Other";
 	}
@@ -211,7 +209,7 @@ function RunList({
 				const previousBlock = index > 0 ? blockByKey.get(entries[index - 1].row.key) : undefined;
 				const selected = selection !== null && index >= selection.from && index <= selection.to;
 				const { time, title, detail } = label(entry);
-				const minor = entry.row.type === "setupBuffer" || entry.row.type === "sleep";
+				const minor = entry.row.type === "setupBuffer";
 
 				return (
 					<Box key={entry.row.key}>

@@ -1,8 +1,10 @@
 import { slugField, type CollectionConfig } from "payload";
+import { BlocksFeature, FixedToolbarFeature, InlineToolbarFeature, lexicalEditor } from "@payloadcms/richtext-lexical";
 
 import { anyone } from "#access/anyone.ts";
 import { manageContent } from "#access/manageContent.ts";
 import { validateDateAfter } from "#fields/validators.ts";
+import { PopupButton, PopupLink } from "#blocks/Popup/config.ts";
 
 export const Products: CollectionConfig<"products"> = {
 	slug: "products",
@@ -36,6 +38,14 @@ export const Products: CollectionConfig<"products"> = {
 		{
 			name: "description",
 			type: "richText",
+			editor: lexicalEditor({
+				features: ({ rootFeatures }) => [
+					...rootFeatures,
+					BlocksFeature({ blocks: [PopupButton], inlineBlocks: [PopupLink] }),
+					FixedToolbarFeature(),
+					InlineToolbarFeature(),
+				],
+			}),
 		},
 		{
 			name: "images",
@@ -91,6 +101,20 @@ export const Products: CollectionConfig<"products"> = {
 					],
 				},
 			],
+		},
+		{
+			name: "variantPicker",
+			label: "Variant picker style",
+			type: "select",
+			defaultValue: "segmented",
+			options: [
+				{ label: "Buttons (segmented control)", value: "segmented" },
+				{ label: "Dropdown", value: "select" },
+			],
+			admin: {
+				description: "Use a dropdown when there are many or long variant labels.",
+				condition: (_data, siblingData) => (siblingData?.variants?.length ?? 0) > 1,
+			},
 		},
 		{
 			name: "payment",

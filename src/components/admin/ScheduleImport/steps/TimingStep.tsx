@@ -327,7 +327,7 @@ export function TimingStep() {
 	const insert = (afterKey: string | null, type: DraftRowType, parentKey: string | null = null) => {
 		const row = newRow(type, parentKey);
 		update((previous) => insertRowAfterKey(previous, afterKey, row));
-		if (type !== "setupBuffer" && type !== "sleep") setEditingKey(row.key);
+		if (type !== "setupBuffer") setEditingKey(row.key);
 	};
 
 	const medleys = state.rows.filter((row) => row.type === "medley" && !row.parentKey);
@@ -371,7 +371,7 @@ export function TimingStep() {
 			<Text size="sm" c="dimmed">
 				Drag rows to reorder. Times flow from the event start (
 				{formatInTz(data.event.startTime, tz, "EEE d MMM, h:mm a")} {tz}) using each row&apos;s estimate plus
-				the setup after it. Runs and medleys use the default setup unless overridden; segments, buffers, sleep
+				the setup after it. Runs and medleys use the default setup unless overridden; segments, buffers
 				and other blocks default to no setup. Games inside a medley share the medley&apos;s slot: drag a run
 				onto a medley&apos;s game (or down onto the medley) to add it, or use the + menu. Hover ⚠ to see a
 				row&apos;s warnings.

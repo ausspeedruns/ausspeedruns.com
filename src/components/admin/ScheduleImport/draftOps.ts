@@ -21,15 +21,13 @@ import type {
 
 export function newRow(type: DraftRowType, parentKey: string | null = null): DraftRow {
 	const estimate =
-		type === "sleep"
-			? "08:00:00"
-			: type === "setupBuffer"
-				? "00:15:00"
-				: type === "medley"
-					? "01:00:00"
-					: type === "segment"
-						? "00:10:00"
-						: "00:30:00";
+		type === "setupBuffer"
+			? "00:15:00"
+			: type === "medley"
+				? "01:00:00"
+				: type === "segment"
+					? "00:10:00"
+					: "00:30:00";
 	return {
 		key: nanoid(),
 		type,
@@ -37,7 +35,7 @@ export function newRow(type: DraftRowType, parentKey: string | null = null): Dra
 		segmentTypeId: null,
 		submissionIds: [],
 		gameName: "",
-		category: type === "sleep" ? "Overnight break" : "",
+		category: "",
 		platform: "",
 		techPlatform: "",
 		estimate: parentKey && type === "run" ? "00:05:00" : estimate,

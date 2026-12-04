@@ -69,7 +69,7 @@ export function ExportStep() {
 				</Table.Tbody>
 			</Table>
 			<Text size="sm" c="dimmed">
-				Add a row with the game <Code>Setup Buffer</Code> or <Code>Sleep</Code> (or set the <Code>type</Code>{" "}
+				Add a row with the game <Code>Setup Buffer</Code> (or set the <Code>type</Code>{" "}
 				column) for blocks that aren&apos;t runs, with the <Code>estimate</Code> as the length. You can also add
 				or adjust these after importing. Other columns (availability, status, etc.) are just there to help you
 				plan.

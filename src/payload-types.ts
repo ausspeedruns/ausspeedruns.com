@@ -570,7 +570,7 @@ export interface Run {
    */
   title?: string | null;
   /**
-   * Medleys are a single schedule slot containing several game runs. Segments are speeches, news, ceremonies etc. Setup buffers and sleep are shown as blocks on the schedule.
+   * Medleys are a single schedule slot containing several game runs. Segments are speeches, news, ceremonies etc. Setup buffers are shown as blocks on the schedule.
    */
   type?: ('run' | 'medley' | 'segment' | 'setupBuffer' | 'speech' | 'news' | 'other') | null;
   segmentType?: (number | null) | SegmentType;
@@ -1424,6 +1424,10 @@ export interface Product {
     stock?: number | null;
     id?: string | null;
   }[];
+  /**
+   * Use a dropdown when there are many or long variant labels.
+   */
+  variantPicker?: ('segmented' | 'select') | null;
   payment?: {
     allowStripe?: boolean | null;
     allowBankTransfer?: boolean | null;
@@ -2189,6 +2193,10 @@ export interface ProductBlock {
   products: (number | Product)[];
   showDescription?: boolean | null;
   showVariants?: boolean | null;
+  /**
+   * Show products outside their availability window with an 'On sale from…' or 'No longer on sale' message instead of hiding them.
+   */
+  showUnavailable?: boolean | null;
   ctaLabel?: string | null;
   id?: string | null;
   blockName?: string | null;
@@ -2998,6 +3006,7 @@ export interface ProductBlockSelect<T extends boolean = true> {
   products?: T;
   showDescription?: T;
   showVariants?: T;
+  showUnavailable?: T;
   ctaLabel?: T;
   id?: T;
   blockName?: T;
@@ -3416,6 +3425,7 @@ export interface ProductsSelect<T extends boolean = true> {
         stock?: T;
         id?: T;
       };
+  variantPicker?: T;
   payment?:
     | T
     | {
@@ -4089,6 +4099,71 @@ export interface CodeBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'code';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PopupButtonBlock".
+ */
+export interface PopupButtonBlock {
+  /**
+   * Text that opens the popup, e.g. 'Sizing chart'.
+   */
+  label: string;
+  /**
+   * Popup heading. Defaults to the label.
+   */
+  title?: string | null;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  variant?: ('default' | 'filled' | 'subtle') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'popupButton';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PopupLinkBlock".
+ */
+export interface PopupLinkBlock {
+  /**
+   * Text that opens the popup, e.g. 'Sizing chart'.
+   */
+  label: string;
+  /**
+   * Popup heading. Defaults to the label.
+   */
+  title?: string | null;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'popupLink';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

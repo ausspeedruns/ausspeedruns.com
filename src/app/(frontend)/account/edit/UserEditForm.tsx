@@ -242,7 +242,7 @@ export function UserEditForm({ initialValues, username, isEmailVerified, onResen
 
 			<Paper p="xl" withBorder>
 				<Stack gap="lg">
-					<Button component={Link} href="/user/reset-password" color="red" variant="outline">
+					<Button component={Link} href="/forgot-password" color="red" variant="outline">
 						Reset Password
 					</Button>
 				</Stack>
